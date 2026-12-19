@@ -221,25 +221,72 @@ input[type="text"], input:not([type]) {
   -webkit-text-fill-color: #ffffff !important;
 }
 
-/* ---------- Buttons: Text sichtbar, nicht abgeschnitten ---------- */
-input[type="submit"], input[type="button"], button {
-  background-color: #1a2236 !important;
+/* ==========================================================================
+   NACHBESSERUNG 2 – lesbar, Sidebar dunkel, größerer Chat
+   ========================================================================== */
+:root { color-scheme: dark; }
+html, html body { background: #07090f !important; background-image: none !important; }
+
+/* Grundflächen transparent (Priorität 0, damit alles Spätere gewinnt).
+   Karten-Kacheln (.jpg) und Elemente mit url(...) bleiben unberührt. */
+:where(:is(table, tr, td, th, div, p, span, font, center, ul, li, form)
+  :not([background$=".jpg" i]):not([background$=".jpeg" i]):not([style*="url("])) {
+  background-color: transparent !important;
   background-image: none !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  padding: 0 20px !important;
-  line-height: 1 !important;
+}
+
+/* Bisher helle Boxen werden dunkle Karten */
+html body [bgcolor],
+html body [style*="background-color"],
+html body [style*="background:"]:not([style*="url("]) {
+  background-color: #121826 !important;
+  border-radius: 10px !important;
+}
+html body [style*="gradient"] { background-image: none !important; }
+
+/* Trennlinien dezent */
+html body td, html body tr, html body th, html body table { border-color: #2a3550 !important; }
+html body hr { border-color: #2a3550 !important; background: #2a3550 !important; }
+
+/* Text hell und lesbar */
+html body, html body * { color: #e8eef9 !important; }
+html body a, html body a * { color: #60cdff !important; }
+html body b, html body strong { color: #ffffff !important; }
+
+/* Symbole/Icons besser sichtbar */
+img { filter: drop-shadow(0 0 1.5px rgba(255,255,255,.5)) brightness(1.15); }
+
+/* ---------- Sidebar (schmaler Frame): kleinere Schrift ---------- */
+@media (max-width: 450px) {
+  html { font-size: 14px !important; }
+  html body, html body td, html body th, html body p, html body li {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* ---------- Chat: höher, einheitliche Schrift ---------- */
+html body .framechat,
+html body #chat,
+html body [id*="chat"]:not([id*="input"]):not(form):not(input) {
+  height: 48vh !important;
+  min-height: 48vh !important;
+  max-height: none !important;
+}
+html body [class*="chat"], html body [class*="chat"] * {
   font-size: 1rem !important;
-  font-weight: 500 !important;
-  border-radius: 12px !important;
-  overflow: visible !important;
+  line-height: 1.5 !important;
 }
-input[type="submit"]:hover, input[type="button"]:hover, button:hover {
-  background-color: #2b3858 !important;
-  transform: translateY(-2px);
-}
+html body .chattime { font-size: .8rem !important; color: #7f8b9c !important; }
+html body .chattextclan, html body .chattextclan * { color: #ff9a9a !important; }
+
+/* ---------- Eingabezeile ---------- */
+html body form[name="chatform"] input[type="text"],
+html body form[name="chatform"] input:not([type]) {
+  height: 44px !important;
+  font-size: 1.15rem !important;
+  border-radius: 14px !important;
+  background-color:
 
 /* Label "Kiracore:" vor dem Feld */
 form[name="chatform"] td, form[name="chatform"] span, form[name="chatform"] font {
