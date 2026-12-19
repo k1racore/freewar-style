@@ -169,3 +169,82 @@ body::before {
   box-shadow: 0 8px 24px rgba(0,0,0,.5);
 }
 */
+/* ==========================================================================
+   NACHBESSERUNG: ALLES DUNKEL + GROSSE EINGABEZEILE + LESBARE BUTTONS
+   ========================================================================== */
+:root { color-scheme: dark; }
+
+/* Alle Flächen transparent, nur html/body sind dunkel */
+html, body { background: #07090f !important; background-image: none !important; }
+
+*:not(img):not(input):not(button):not(select):not(textarea):not([background]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Gesamter Text hell, Links blau, Namen weiß */
+*, *::before, *::after { color: #e8eef9 !important; }
+a, a * { color: #60cdff !important; }
+b, strong { color: #ffffff !important; }
+
+/* Karten/Boxen, die ursprünglich eine Farbe hatten */
+[bgcolor], [style*="background"] {
+  background-color: #121826 !important;
+  border-radius: 12px !important;
+}
+
+/* Chat-Bereich etwas abgesetzt */
+.framechat, .chattext, [class*="chattext"] { background: transparent !important; }
+
+/* ---------- Eingabezeile: größer ---------- */
+.framechatinput,
+form[name="chatform"] {
+  min-height: 60px !important;
+  background: #0f1523 !important;
+  padding: 8px 12px !important;
+  box-sizing: border-box !important;
+}
+
+form[name="chatform"] input[type="text"],
+form[name="chatform"] input:not([type]),
+.framechatinput input[type="text"],
+.framechatinput input:not([type]),
+input[type="text"], input:not([type]) {
+  height: 44px !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  font-size: 1.15rem !important;
+  padding: 0 18px !important;
+  border-radius: 14px !important;
+  background-color: #1a2236 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ---------- Buttons: Text sichtbar, nicht abgeschnitten ---------- */
+input[type="submit"], input[type="button"], button {
+  background-color: #1a2236 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  line-height: 1 !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  border-radius: 12px !important;
+  overflow: visible !important;
+}
+input[type="submit"]:hover, input[type="button"]:hover, button:hover {
+  background-color: #2b3858 !important;
+  transform: translateY(-2px);
+}
+
+/* Label "Kiracore:" vor dem Feld */
+form[name="chatform"] td, form[name="chatform"] span, form[name="chatform"] font {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+}
