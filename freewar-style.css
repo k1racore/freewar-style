@@ -1,89 +1,73 @@
-body {
-    background-color: #1a1a1a !important;
-}
-/* 1. Basis-Design von Freewar laden */
+/* 1. Echtes Freewar-Basis-CSS laden (wichtig: mit /freewar/internal/styles.css) */
 @import url("https://freewar.de");
 
-/* 2. Allgemeiner Darkmode & moderne Schrift */
+/* 2. Barrierefreie Grundstruktur: Hoher Kontrast, große Schrift, klare Abstände */
 body, td, th, div, p {
-    background-color: #16181d !important;
-    color: #e2e8f0 !important;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    background-color: #121417 !important;
+    color: #f1f5f9 !important;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
 }
 
-/* 3. Links & Aktionen */
+/* 3. Klare Trennung der Bereiche (Karten-Optik) */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 4px !important;
+}
+
+/* 4. Links & Aktionen (Angreifen, Anschauen, Aufnehmen) sofort erkennbar */
 a:link, a:visited {
-    color: #60a5fa !important;
+    color: #38bdf8 !important;
+    font-weight: 600 !important;
     text-decoration: none !important;
+    padding: 2px 4px !important;
+    border-radius: 4px !important;
 }
 
 a:hover {
-    color: #93c5fd !important;
-    text-decoration: underline !important;
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
 }
 
-/* 4. Alle Buttons modern & abgerundet (inkl. Sagen-Button) */
+/* 5. Große, kontrastreiche Buttons (Sagen, Schreien, Spezialfähigkeit) */
 input[type="submit"], input[type="button"], button, .submitsagen, #sagen {
     appearance: none !important;
     -webkit-appearance: none !important;
     background-color: #2563eb !important;
     color: #ffffff !important;
-    border: 1px solid #3b82f6 !important;
-    border-radius: 20px !important;
-    padding: 4px 14px !important;
-    font-weight: 600 !important;
+    border: 2px solid #60a5fa !important;
+    border-radius: 12px !important;
+    padding: 6px 16px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
     cursor: pointer !important;
-    transition: background-color 0.15s ease !important;
+    margin: 2px !important;
 }
 
 input[type="submit"]:hover, .submitsagen:hover, #sagen:hover {
     background-color: #1d4ed8 !important;
+    border-color: #93c5fd !important;
 }
 
-/* 5. Eingabefelder (Chat-Zeile, Gold-Eingabe etc.) */
+/* 6. Eingabefelder mit starkem Rahmen & Fokus-Markierung */
 input[type="text"], input[type="password"], select, textarea {
-    background-color: #0f1115 !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-    border-radius: 12px !important;
-    padding: 4px 10px !important;
+    background-color: #090a0c !important;
+    color: #ffffff !important;
+    border: 2px solid #475569 !important;
+    border-radius: 10px !important;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
 }
 
-/* 6. Chat-Nachrichten lesbarer machen */
-.chattext {
-    color: #e2e8f0 !important;
-    line-height: 1.4 !important;
+input[type="text"]:focus, select:focus {
+    border-color: #38bdf8 !important;
+    outline: none !important;
 }
 
-.chattextworld {
-    color: #60a5fa !important; /* Schreichat */
-}
-
-.chattextclan {
-    color: #f87171 !important; /* Clanchat */
-}
-
-.chattextgroup {
-    color: #fbbf24 !important; /* Gruppenchat */
-}
-
-.chattextwhisper {
-    color: #4ade80 !important; /* Flüstern */
-}
-
-/* 7. Dezente Scrollbalken */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: #16181d;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 4px;
-}
-
-
+/* 7. Chat-Kanäle farblich stark getrennt für schnelles Scannen */
+.chattext { color: #f8fafc !important; margin-bottom: 4px !important; }
+.chattextworld { color: #7dd3fc !important; } /* Schreichat: Hellblau */
+.chattextclan { color: #fca5a5 !important; }  /* Clanchat: Hellrot */
+.chattextgroup { color: #fde047 !important; } /* Gruppenchat: Gelb */
+.chattextwhisper { color: #86efac !important; } /* Flüstern: Hellgrün */
