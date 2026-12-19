@@ -1,331 +1,68 @@
 /* ==========================================================================
-   FREEWAR WELT 1 - WIN11 FLUENT DARK v5 (CLEAN + BANNERS + LARGE ROBOTO)
-   ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
-
-:root {
-  --bg-0: #0b0e14;
-  --bg-1: #121722;
-  --bg-2: #1a2232;
-  --bg-3: #253147;
-  --line: rgba(255, 255, 255, 0.14);
-  --line-hi: rgba(76, 194, 255, 0.65);
-
-  --fg-0: #ffffff;
-  --fg-1: #e8eef8;
-  --fg-2: #b4c0d4;
-
-  --blue: #4cc2ff;
-  --cyan: #5eead4;
-  --gold: #ffd166;
-  --green: #4ade80;
-  --red: #fb7185;
-  --purple: #c4b5fd;
-
-  --r-lg: 12px;
-  --r-md: 8px;
-  --r-sm: 6px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  font-family: 'Roboto', Arial, sans-serif !important;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg-0) !important;
-  color: var(--fg-1) !important;
-  font-size: 15px !important;
-  line-height: 1.5 !important;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Links */
-a,
-a:link,
-a:visited {
-  color: var(--blue) !important;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-a:hover {
-  color: var(--fg-0) !important;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* ==========================================================================
-   BANNER & ORTSNAMEN (HOHER KONTRAST + WIN11-RAHMEN)
-   ========================================================================== */
-.framebanner,
-td[class*="banner"],
-div[class*="banner"],
-table.banner,
-.mapheader {
-  position: relative !important;
-  background: linear-gradient(90deg, #101724 0%, #192438 60%, #101724 100%) !important;
-  border-bottom: 2px solid var(--line-hi) !important;
-  border-radius: var(--r-md) !important;
-  overflow: hidden !important;
-}
-
-/* Banner-Bilder leicht abdunkeln & einrahmen, damit Text nie absäuft */
-.framebanner img,
-td[class*="banner"] img,
-div[class*="banner"] img,
-.framemain img[src*="banner"],
-.framemain img[src*="map"] {
-  filter: brightness(0.72) contrast(1.08) !important;
-  border-radius: var(--r-sm) !important;
-  border: 1px solid var(--line) !important;
-}
-
-/* Scrim über dem Banner-Container */
-.framebanner::after,
-td[class*="banner"]::after,
-div[class*="banner"]::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  background: linear-gradient(
-    90deg,
-    rgba(11, 14, 20, 0.88) 0%,
-    rgba(11, 14, 20, 0.55) 55%,
-    rgba(11, 14, 20, 0.85) 100%
-  ) !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-}
-
-.framebanner > *,
-.framebanner td,
-.framebanner p,
-.framebanner span,
-.framebanner font,
-td[class*="banner"] > *,
-div[class*="banner"] > * {
-  position: relative !important;
-  z-index: 2 !important;
-  color: var(--fg-0) !important;
-  font-size: 23px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.2px;
-  text-shadow: 0 2px 10px #000000, 0 0 3px #000000 !important;
-}
-
-/* ==========================================================================
-   MAIN / FELDTEXT / PERSONEN- & ITEM-BOXEN
-   ========================================================================== */
-.framemain,
-body.framemainbg {
-  background: var(--bg-1) !important;
-  color: var(--fg-1) !important;
-  font-size: 15.5px !important;
-  padding: 10px 14px !important;
-}
-
-.framemain p,
-.framemain td,
-.framemain div {
-  font-size: 15.5px !important;
-}
-
-.framemain .box,
-.framemain table[bgcolor],
-.framemain td[bgcolor],
-p.listcaption,
-.listplace {
-  background: var(--bg-2) !important;
-  color: var(--fg-0) !important;
-  border: 1px solid var(--line) !important;
-  border-left: 4px solid var(--blue) !important;
-  border-radius: var(--r-md) !important;
-  padding: 8px 12px !important;
-  font-weight: 700 !important;
-}
-
-/* ==========================================================================
-   RECHTE SPALTE: STATS, WAFFEN, INVENTAR
-   ========================================================================== */
-.frameitem,
-body.frameitembg {
-  background: var(--bg-1) !important;
-  color: var(--fg-1) !important;
-  font-size: 14.5px !important;
-  padding: 6px !important;
-}
-
-.frameitem td,
-.frameitem th,
-.frameitem p,
-.frameitem div {
-  font-size: 14.5px !important;
-  color: var(--fg-1) !important;
-}
-
-.frameitem tr:first-child td,
-.frameitem .caption,
-.frameitem b:only-child {
-  color: var(--fg-0) !important;
-  font-weight: 700 !important;
-}
-
-td.tditem,
-.listitemrow {
-  background: var(--bg-2) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: var(--r-sm) !important;
-  padding: 7px 9px !important;
-  margin-bottom: 5px;
-}
-
-td.tditem b,
-td.tditem strong,
-.itemname {
-  color: var(--gold) !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
-}
-
-/* ==========================================================================
-   CHAT-VERLAUF (EINMALIG & GROß)
+   CHAT-KONTRAST-FIX: ORTS-/BEWEGUNGSZEILEN & INPUT ENDLICH LESBAR
    ========================================================================== */
 .framechat,
-body.framechatbg,
-body.framechattextbg {
-  background: var(--bg-0) !important;
-  padding: 10px 14px !important;
-}
-
-.framechat,
-.framechat *,
+.framechat p,
+.framechat div,
+.framechat span,
+.framechat font,
+.framechat i,
+.framechat b,
+.framechat strong,
 .chattext,
-.chattext *,
-p.chattext,
-p.chattext *,
-td.chattext,
-td.chattext * {
-  font-size: 18.5px !important;
-  line-height: 1.5 !important;
-}
-
-.chattext,
-.chattext font,
+.chattext p,
 .chattext span,
+.chattext font,
 .chattext i {
-  color: var(--fg-1) !important;
+  color: #e6eef8 !important;
 }
 
+/* Spielernamen / fettgedruckte Absender strahlend weiß */
+.framechat b,
+.framechat strong,
 .chattext b,
 .chattext strong {
-  color: var(--fg-0) !important;
-}
-
-.chattextclan, .chattextclan * { color: #ff8a8a !important; }
-.chattextgroup, .chattextgroup * { color: var(--gold) !important; }
-.chattextwhisper, .chattextwhisper * { color: #f472b6 !important; }
-.chattextworldsay, .chattextworldsay * { color: var(--purple) !important; }
-
-/* ==========================================================================
-   CHAT-EINGABE & BUTTONS (SAGEN, CLAN, SCHREIEN, GRUPPE)
-   ========================================================================== */
-.framechatinput,
-body.framechatformbg,
-form[name="chatform"],
-table.chatinput {
-  background: var(--bg-1) !important;
-  border-top: 1px solid var(--line) !important;
-  padding: 5px 8px !important;
-}
-
-.framechatinput *,
-form[name="chatform"] * {
-  color: var(--fg-0) !important;
-  font-size: 16px !important;
-  line-height: 1.35 !important;
-}
-
-input[type="text"],
-input[type="search"],
-input[name="chattext"],
-#chattext,
-textarea,
-select {
-  background: var(--bg-2) !important;
-  color: var(--fg-0) !important;
-  border: 1px solid var(--line-hi) !important;
-  border-radius: var(--r-sm) !important;
-  padding: 6px 10px !important;
-  font-size: 16px !important;
-  outline: none;
-}
-
-input[type="submit"],
-input[type="button"],
-button,
-.chatbutton,
-a.button {
-  background-image: linear-gradient(180deg, #2d3b56 0%, #192233 100%) !important;
-  background-color: var(--bg-3) !important;
-  color: var(--fg-0) !important;
-  border: 1px solid var(--line-hi) !important;
-  border-radius: 999px !important;
-  padding: 6px 15px !important;
-  min-height: 32px !important;
-  font-size: 14.5px !important;
+  color: #ffffff !important;
   font-weight: 700 !important;
-  letter-spacing: 0.2px;
-  cursor: pointer !important;
-  text-shadow: 0 1px 2px #000000 !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
-  opacity: 1 !important;
 }
 
-input[type="submit"]:hover,
-input[type="button"]:hover,
-button:hover,
-.chatbutton:hover,
-a.button:hover {
-  background-image: none !important;
-  background-color: var(--blue) !important;
-  color: #081018 !important;
-  text-shadow: none !important;
-  border-color: var(--fg-0) !important;
+/* Falls Freewar eigene dunkle Inline-Farben auf Text-Nodes/Spans legt */
+.framechat [style*="color"],
+.chattext [style*="color"] {
+  color: #dce6f5 !important;
 }
 
-input[type="submit"].active,
-button.active,
-.chatbutton_active {
-  background-image: none !important;
-  background-color: var(--cyan) !important;
-  color: #071316 !important;
-  text-shadow: none !important;
+/* Clan-Chat klar abgesetzt */
+.chattextclan,
+.chattextclan * {
+  color: #ff9a9a !important;
 }
 
-/* ==========================================================================
-   SCROLLBARS
-   ========================================================================== */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+/* Links im Chat (z. B. Forum-URL) */
+.framechat a,
+.chattext a {
+  color: #4cc2ff !important;
+  text-decoration: underline;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-0);
+/* Chat-Eingabezeile ("Kiracore:" + Input) */
+.framechatinput,
+.framechatinput td,
+.framechatinput span,
+.framechatinput font,
+form[name="chatform"],
+form[name="chatform"] td,
+form[name="chatform"] span,
+form[name="chatform"] font {
+  color: #ffffff !important;
+  background-color: #121722 !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #33415c;
-  border-radius: 999px;
-  border: 2px solid var(--bg-0);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--blue);
+/* Hinweis-Box im Chat (Automatische Mitteilung) etwas ruhiger im Win11-Look */
+.framechat table,
+.framechat td[bgcolor],
+.framechat div[style*="background"] {
+  background-color: #1b2436 !important;
+  color: #eef3fb !important;
+  border-radius: 6px !important;
 }
