@@ -162,6 +162,45 @@ td.tditem strong,
 /* ==========================================================================
    CHAT-VERLAUF
    ========================================================================== */
+/* ==========================================================================
+   CHAT-PATCH: DEUTLICH GRÖSSER (18PX) & GEGEN ALTE <font size> REGELN
+   ========================================================================== */
+.framechat,
+.framechat *,
+.chattext,
+.chattext *,
+p.chattext,
+p.chattext *,
+td.chattext,
+td.chattext * {
+  font-size: 18px !important;
+  line-height: 1.5 !important;
+}
+
+/* Chat-Eingabezeile + Name davor */
+.framechatinput,
+.framechatinput *,
+form[name="chatform"],
+form[name="chatform"] *,
+input[name="chattext"],
+#chattext,
+input[type="text"] {
+  font-size: 16.5px !important;
+  line-height: 1.35 !important;
+}
+
+/* Chat-Buttons (Sagen, Clan, Schreien, Gruppe) größer & klar */
+.framechatinput input[type="submit"],
+.framechatinput input[type="button"],
+.framechatinput button,
+form[name="chatform"] input[type="submit"],
+form[name="chatform"] input[type="button"],
+form[name="chatform"] button,
+.chatbutton {
+  font-size: 15px !important;
+  padding: 6px 15px !important;
+  min-height: 32px !important;
+}
 .framechat {
   background: var(--bg-0) !important;
   font-size: 14.5px !important;
