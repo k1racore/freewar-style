@@ -35,9 +35,11 @@ html body center, html body label {
   font-family: "Roboto", "Segoe UI", system-ui, sans-serif !important;
 }
 
-html body, html body td, html body th, html body p, html body li {
+html body { font-size: 1rem !important; line-height: 1.5 !important; }
+html body p, html body li,
+html body td:not(:has(img)):not([background]),
+html body th:not(:has(img)):not([background]) {
   font-size: 1rem !important;
-  line-height: 1.5 !important;
 }
 
 /* ---------- Flächen ----------
@@ -122,15 +124,6 @@ html body .chattext b, html body .chattext strong { color: #fff !important; font
 html body .chattext a { color: var(--accent) !important; }
 html body .chattime { font-size: .8rem !important; color: #7f8b9c !important; margin-right: 4px; }
 html body .chattextclan, html body .chattextclan * { color: var(--clan) !important; }
-
-/* Chat höher (wirkt nur, wenn der Chat ein normales Element ist, kein Frame) */
-html body .framechat,
-html body #chat,
-html body [id*="chat"]:not([id*="input"]):not(form):not(input) {
-  height: 48vh !important;
-  min-height: 48vh !important;
-  max-height: none !important;
-}
 
 /* ---------- Eingabezeile ---------- */
 html body .framechatinput,
@@ -228,10 +221,29 @@ html body button:active {
 /* ---------- Sidebar (schmaler Frame): kompaktere Schrift ---------- */
 @media (max-width: 450px) {
   html { font-size: 14px !important; }
-  html body, html body td, html body th, html body p, html body li {
-    font-size: 1rem !important;
-    line-height: 1.4 !important;
-  }
+  html body { line-height: 1.4 !important; }
+}
+
+/* ---------- Titel- und Kopfleisten: dunkler Verlauf statt hell ---------- */
+html body [class*="head" i],
+html body [class*="title" i],
+html body [class*="titel" i],
+html body [class*="caption" i],
+html body :has(> h1),
+html body :has(> h2),
+html body :has(> h3),
+html body :has(> img + h1),
+html body :has(> img + h2),
+html body :has(> img + h3) {
+  background: linear-gradient(90deg, #1b2740 0%, #141b2c 60%, #101624 100%) !important;
+  border-radius: 12px !important;
+}
+html body h1, html body h2, html body h3,
+html body [class*="title" i], html body [class*="titel" i] {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  letter-spacing: .2px;
 }
 
 /* ---------- Scrollbars ---------- */
