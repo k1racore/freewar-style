@@ -1,6 +1,8 @@
 /* ==========================================================================
-   CHAT-KONTRAST-FIX: ORTS-/BEWEGUNGSZEILEN & INPUT ENDLICH LESBAR
+   FREEWAR CHAT – WINDOWS-11-LOOK + KONTRAST-FIX
    ========================================================================== */
+
+/* --- Basisfarben (Fallback für alles im Chat) --- */
 .framechat,
 .framechat p,
 .framechat div,
@@ -15,37 +17,68 @@
 .chattext font,
 .chattext i {
   color: #e6eef8 !important;
+  opacity: 1 !important;
 }
 
-/* Spielernamen / fettgedruckte Absender strahlend weiß */
+/* --- Chatzeilen im Win11-Stil --- */
+.chattext {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  margin: 2px 0 !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  color: #e8eef7 !important;
+  opacity: 1 !important;
+}
+.chattext:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Bewegungs-/Ortszeilen (kursiver Teil) */
+.chattext i {
+  color: #b9c4d3 !important;
+  opacity: 1 !important;
+  font-style: italic !important;
+}
+
+/* Uhrzeit dezent */
+.chattext .chattime {
+  color: #7f8b9c !important;
+  opacity: 1 !important;
+  font-size: 12px !important;
+  margin-right: 4px;
+}
+
+/* --- Spielernamen / fettgedruckte Absender --- */
 .framechat b,
 .framechat strong,
 .chattext b,
 .chattext strong {
   color: #ffffff !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 
-/* Falls Freewar eigene dunkle Inline-Farben auf Text-Nodes/Spans legt */
+/* --- Falls Freewar eigene dunkle Inline-Farben setzt --- */
 .framechat [style*="color"],
 .chattext [style*="color"] {
   color: #dce6f5 !important;
 }
 
-/* Clan-Chat klar abgesetzt */
+/* --- Clan-Chat klar abgesetzt --- */
 .chattextclan,
 .chattextclan * {
   color: #ff9a9a !important;
 }
 
-/* Links im Chat (z. B. Forum-URL) */
+/* --- Links im Chat (z. B. Forum-URL) --- */
 .framechat a,
 .chattext a {
-  color: #4cc2ff !important;
+  color: #60cdff !important;
   text-decoration: underline;
 }
 
-/* Chat-Eingabezeile ("Kiracore:" + Input) */
+/* --- Chat-Eingabezeile ("Kiracore:" + Input) --- */
 .framechatinput,
 .framechatinput td,
 .framechatinput span,
@@ -58,7 +91,7 @@ form[name="chatform"] font {
   background-color: #121722 !important;
 }
 
-/* Hinweis-Box im Chat (Automatische Mitteilung) etwas ruhiger im Win11-Look */
+/* --- Hinweis-Box im Chat (Automatische Mitteilung) --- */
 .framechat table,
 .framechat td[bgcolor],
 .framechat div[style*="background"] {
