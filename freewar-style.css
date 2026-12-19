@@ -1,73 +1,252 @@
-/* 1. Echtes Freewar-Basis-CSS laden (wichtig: mit /freewar/internal/styles.css) */
-@import url("https://freewar.de");
+/* ==========================================================================
+   FREEWAR WELT 1 - WIN11 FLUENT DARK STYLE (0 SIGNAL / K1RΛ EDITION)
+   Font: Roboto | High-Contrast Ort & Item Highlighting
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
-/* 2. Barrierefreie Grundstruktur: Hoher Kontrast, große Schrift, klare Abstände */
-body, td, th, div, p {
-    background-color: #121417 !important;
-    color: #f1f5f9 !important;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
-    font-size: 14px !important;
-    line-height: 1.5 !important;
+:root {
+  --bg-canvas: #12151c;
+  --bg-surface: rgba(24, 29, 39, 0.92);
+  --bg-elevated: rgba(34, 41, 55, 0.95);
+  --bg-hover: rgba(76, 194, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(76, 194, 255, 0.45);
+  --text-main: #eef3fb;
+  --text-muted: #9aa7bd;
+  --accent-win11: #4cc2ff;
+  --accent-cyan: #5ce1e6;
+  --accent-gold: #ffd166;
+  --accent-green: #6ee7b7;
+  --accent-red: #ff6b81;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
 }
 
-/* 3. Klare Trennung der Bereiche (Karten-Optik) */
-table {
-    border-collapse: separate !important;
-    border-spacing: 0 4px !important;
+* {
+  box-sizing: border-box;
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif !important;
 }
 
-/* 4. Links & Aktionen (Angreifen, Anschauen, Aufnehmen) sofort erkennbar */
-a:link, a:visited {
-    color: #38bdf8 !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    padding: 2px 4px !important;
-    border-radius: 4px !important;
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 15% 10%, #1d2738 0%, var(--bg-canvas) 55%, #0c0f14 100%);
+  color: var(--text-main);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Scrollbars im Win11-Stil */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-win11);
+}
+
+/* Links & Aktionen */
+a, a:link, a:visited {
+  color: var(--accent-win11);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
 a:hover {
-    background-color: #0284c7 !important;
-    color: #ffffff !important;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(76, 194, 255, 0.55);
 }
 
-/* 5. Große, kontrastreiche Buttons (Sagen, Schreien, Spezialfähigkeit) */
-input[type="submit"], input[type="button"], button, .submitsagen, #sagen {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-    border: 2px solid #60a5fa !important;
-    border-radius: 12px !important;
-    padding: 6px 16px !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    margin: 2px !important;
+/* Inputs & Buttons */
+input, select, textarea, button {
+  font-family: 'Roboto', sans-serif !important;
+  color: var(--text-main);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 5px 9px;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-win11);
+  box-shadow: 0 0 0 2px rgba(76, 194, 255, 0.22);
+}
+input[type="submit"], button {
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(76, 194, 255, 0.24), rgba(76, 194, 255, 0.12));
+  border-color: var(--border-accent);
+  font-weight: 500;
+}
+input[type="submit"]:hover, button:hover {
+  background: linear-gradient(180deg, rgba(76, 194, 255, 0.36), rgba(76, 194, 255, 0.2));
 }
 
-input[type="submit"]:hover, .submitsagen:hover, #sagen:hover {
-    background-color: #1d4ed8 !important;
-    border-color: #93c5fd !important;
+/* ==========================================================================
+   FREEWAR FRAMES (Banner, Map, Main, Item, Chat)
+   ========================================================================== */
+.framebanner,
+.framemap,
+.framemain,
+.frameitem,
+.framechat {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* 6. Eingabefelder mit starkem Rahmen & Fokus-Markierung */
-input[type="text"], input[type="password"], select, textarea {
-    background-color: #090a0c !important;
-    color: #ffffff !important;
-    border: 2px solid #475569 !important;
-    border-radius: 10px !important;
-    padding: 6px 12px !important;
-    font-size: 14px !important;
+/* Banner / Kopfzeile */
+.framebanner {
+  border-bottom: 1px solid var(--border-accent);
 }
 
-input[type="text"]:focus, select:focus {
-    border-color: #38bdf8 !important;
-    outline: none !important;
+/* Karten-Frame */
+.framemap img {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
 }
 
-/* 7. Chat-Kanäle farblich stark getrennt für schnelles Scannen */
-.chattext { color: #f8fafc !important; margin-bottom: 4px !important; }
-.chattextworld { color: #7dd3fc !important; } /* Schreichat: Hellblau */
-.chattextclan { color: #fca5a5 !important; }  /* Clanchat: Hellrot */
-.chattextgroup { color: #fde047 !important; } /* Gruppenchat: Gelb */
-.chattextwhisper { color: #86efac !important; } /* Flüstern: Hellgrün */
+/* ==========================================================================
+   ORTSNAMEN, SPIELER & BESCHREIBUNGEN (MAXIMALE LESBARKEIT)
+   ========================================================================== */
+p.listcaption,
+.listplace,
+.place-name,
+td.mapname {
+  display: block;
+  margin: 4px 0 8px 0;
+  padding: 7px 11px;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px;
+  color: #ffffff !important;
+  background: linear-gradient(90deg, rgba(76, 194, 255, 0.24), rgba(92, 225, 230, 0.06));
+  border-left: 3px solid var(--accent-win11);
+  border-radius: var(--radius-sm);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.listusers,
+.userlist {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.listusers b,
+.listusers strong {
+  color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   ITEM-LISTE & INVENTAR (KLARE TRENNUNG & ICON-RAHMEN)
+   ========================================================================== */
+.frameitem table,
+table.itemlist {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+td.tditem,
+tr.itemrow td {
+  background: rgba(255, 255, 255, 0.035);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+
+td.tditem:first-child {
+  border-left: 1px solid var(--border-subtle);
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+td.tditem:last-child {
+  border-right: 1px solid var(--border-subtle);
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+td.tditem:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-accent);
+}
+
+/* Item-Icons besser sichtbar machen */
+td.tditem img,
+.itemicon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  background: rgba(12, 15, 20, 0.85);
+  border: 1px solid rgba(76, 194, 255, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+/* Item-Namen hervorheben */
+.itemname,
+td.tditem b,
+td.tditem .name {
+  color: var(--accent-gold) !important;
+  font-weight: 700 !important;
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   MAIN-BEREICH / FELDTEXT / KAMPF & MELDUNGEN
+   ========================================================================== */
+.framemain .box,
+.mainbox,
+table.msgbox {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin: 6px 0;
+}
+
+.txtgreen, .positive { color: var(--accent-green) !important; font-weight: 500; }
+.txtred, .negative   { color: var(--accent-red) !important; font-weight: 500; }
+.txtgold, .gold      { color: var(--accent-gold) !important; font-weight: 700; }
+
+/* ==========================================================================
+   CHAT (SAUBERE ZEILEN, KEIN AUGENKREBS)
+   ========================================================================== */
+.framechat {
+  padding: 8px 12px;
+}
+
+.chattext,
+p.chattext {
+  margin: 2px 0;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.chattext:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chattextscape { color: var(--accent-cyan) !important; }
+.chattextwhisper { color: #f472b6 !important; font-weight: 500; }
+.chattextclan { color: var(--accent-green) !important; }
+.chattextgroup { color: var(--accent-gold) !important; }
+.chattextworldsay { color: #c4b5fd !important; }
