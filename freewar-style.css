@@ -1,14 +1,89 @@
 body {
     background-color: #1a1a1a !important;
 }
-input#sagen.submitsagen {
+/* 1. Basis-Design von Freewar laden */
+@import url("https://freewar.de");
+
+/* 2. Allgemeiner Darkmode & moderne Schrift */
+body, td, th, div, p {
+    background-color: #16181d !important;
+    color: #e2e8f0 !important;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* 3. Links & Aktionen */
+a:link, a:visited {
+    color: #60a5fa !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #93c5fd !important;
+    text-decoration: underline !important;
+}
+
+/* 4. Alle Buttons modern & abgerundet (inkl. Sagen-Button) */
+input[type="submit"], input[type="button"], button, .submitsagen, #sagen {
     appearance: none !important;
     -webkit-appearance: none !important;
-    border-radius: 30px !important;
-    border: 1px solid #666 !important;
-    background-color: #2b2b2b !important;
+    background-color: #2563eb !important;
     color: #ffffff !important;
-    padding: 3px 12px !important;
+    border: 1px solid #3b82f6 !important;
+    border-radius: 20px !important;
+    padding: 4px 14px !important;
+    font-weight: 600 !important;
     cursor: pointer !important;
+    transition: background-color 0.15s ease !important;
 }
+
+input[type="submit"]:hover, .submitsagen:hover, #sagen:hover {
+    background-color: #1d4ed8 !important;
+}
+
+/* 5. Eingabefelder (Chat-Zeile, Gold-Eingabe etc.) */
+input[type="text"], input[type="password"], select, textarea {
+    background-color: #0f1115 !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+    border-radius: 12px !important;
+    padding: 4px 10px !important;
+}
+
+/* 6. Chat-Nachrichten lesbarer machen */
+.chattext {
+    color: #e2e8f0 !important;
+    line-height: 1.4 !important;
+}
+
+.chattextworld {
+    color: #60a5fa !important; /* Schreichat */
+}
+
+.chattextclan {
+    color: #f87171 !important; /* Clanchat */
+}
+
+.chattextgroup {
+    color: #fbbf24 !important; /* Gruppenchat */
+}
+
+.chattextwhisper {
+    color: #4ade80 !important; /* Flüstern */
+}
+
+/* 7. Dezente Scrollbalken */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #16181d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
 
