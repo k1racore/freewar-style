@@ -1,8 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
 /* ==========================================================================
-   FREEWAR – MODERN DARK (kein Light Mode, rund, animiert, Roboto)
+   FREEWAR – MODERN DARK
+   Kein Light Mode, abgerundet, animiert, Roboto
    ========================================================================== */
+
 :root {
   color-scheme: dark;
   --bg: #07090f;
@@ -17,54 +19,68 @@
   --radius: 12px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
+
 html { font-size: 17px !important; }
 
-/* ---------- Basis: alles dunkel, nichts Helles ---------- */
-html, body {
-  background: var(--bg) !important;
+/* ---------- Seite: dunkel ---------- */
+html, html body {
+  background-color: var(--bg) !important;
   background-image: none !important;
 }
-body, table, tr, td, th, div, p, span, font, li, ul, b, i, strong, small, center, label {
-  color: var(--text) !important;
+
+html body, html body table, html body tr, html body td, html body th,
+html body div, html body p, html body span, html body font, html body li,
+html body ul, html body b, html body i, html body strong, html body small,
+html body center, html body label {
   font-family: "Roboto", "Segoe UI", system-ui, sans-serif !important;
 }
-body, td, th, p, li, input, button, textarea, select {
+
+html body, html body td, html body th, html body p, html body li {
   font-size: 1rem !important;
   line-height: 1.5 !important;
 }
 
-/* Alle bisher hellen Flächen werden dunkle Karten */
-[bgcolor],
-[style*="background-color"],
-[style*="background:"],
-[style*="background :"],
-td[class], div[class] {
+/* ---------- Flächen ----------
+   Nur die HintergrundFARBE wird entfernt. Hintergrundbilder
+   (Karte, Sprites, Icons) bleiben erhalten. */
+:where(table, tr, td, th, div, p, span, font, center, ul, li, form) {
+  background-color: transparent !important;
+}
+
+/* Bisher helle Boxen werden dunkle, runde Karten */
+html body [bgcolor],
+html body [style*="background-color"],
+html body [style*="background:"]:not([style*="url("]) {
   background-color: var(--surface) !important;
+  border-radius: 10px !important;
 }
-[style*="gradient"] { background-image: none !important; }
+html body [style*="gradient"] { background-image: none !important; }
 
-table, div[class], td[bgcolor], div[style*="background"] {
-  border-radius: var(--radius) !important;
-}
-table { border-collapse: separate; }
-
-/* Ortskasten, Info-Boxen usw. */
-td[bgcolor], div[style*="background"], table[bgcolor] {
+html body td[bgcolor], html body table[bgcolor],
+html body div[style*="background"]:not([style*="url("]) {
   border: 1px solid var(--border) !important;
-  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
 }
 
-/* ---------- Seite blendet sanft ein ---------- */
-@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-body { animation: fadeUp .5s var(--ease) both; }
+html body td, html body tr, html body th, html body table { border-color: var(--border) !important; }
+html body hr { border-color: var(--border) !important; background: var(--border) !important; }
 
-/* ---------- Links ---------- */
-a, a * {
+/* ---------- Text ---------- */
+html body, html body * { color: var(--text) !important; }
+html body a, html body a * {
   color: var(--accent) !important;
   text-decoration: none !important;
   transition: color .15s var(--ease), text-shadow .2s var(--ease);
 }
-a:hover, a:hover * { color: #a6e6ff !important; text-shadow: 0 0 12px rgba(96,205,255,.55); }
+html body a:hover, html body a:hover * {
+  color: #a6e6ff !important;
+  text-shadow: 0 0 12px rgba(96, 205, 255, .55);
+}
+html body b, html body strong { color: #ffffff !important; }
+
+/* ---------- Seite blendet sanft ein ---------- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+html body { animation: fadeIn .5s var(--ease) both; }
 
 /* ---------- Bilder / Karte ---------- */
 img { border-radius: 8px; }
@@ -73,77 +89,149 @@ a img, td img {
 }
 a img:hover {
   transform: scale(1.06);
-  box-shadow: 0 6px 18px rgba(0,0,0,.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
   filter: brightness(1.12);
-  position: relative; z-index: 2;
+  position: relative;
+  z-index: 2;
 }
 
 /* ---------- Chat ---------- */
 @keyframes chatIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
-.chattext, p[class*="chattext"] {
-  font-size: 1rem !important;
-  line-height: 1.55 !important;
+
+html body .chattext, html body p[class*="chattext"] {
   margin: 3px 0 !important;
   padding: 3px 10px !important;
   border-radius: 8px !important;
-  background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   opacity: 1 !important;
   animation: chatIn .3s var(--ease) both;
-  transition: background .15s var(--ease);
+  transition: background-color .15s var(--ease);
 }
-.chattext:hover { background: rgba(255,255,255,.06) !important; }
-.chattext i, .chattext span, .chattext font { color: var(--muted) !important; opacity: 1 !important; }
-.chattext b, .chattext strong { color: #fff !important; font-weight: 700 !important; }
-.chattext .chattime { color: #7f8b9c !important; font-size: .8rem !important; margin-right: 4px; }
-.chattext a { color: var(--accent) !important; }
-.chattextclan, .chattextclan * { color: var(--clan) !important; }
+html body .chattext:hover { background-color: rgba(255, 255, 255, .06) !important; }
+
+html body [class*="chat"], html body [class*="chat"] * {
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+html body .chattext i, html body .chattext span, html body .chattext font {
+  color: var(--muted) !important;
+  opacity: 1 !important;
+}
+html body .chattext b, html body .chattext strong { color: #fff !important; font-weight: 700 !important; }
+html body .chattext a { color: var(--accent) !important; }
+html body .chattime { font-size: .8rem !important; color: #7f8b9c !important; margin-right: 4px; }
+html body .chattextclan, html body .chattextclan * { color: var(--clan) !important; }
+
+/* Chat höher (wirkt nur, wenn der Chat ein normales Element ist, kein Frame) */
+html body .framechat,
+html body #chat,
+html body [id*="chat"]:not([id*="input"]):not(form):not(input) {
+  height: 48vh !important;
+  min-height: 48vh !important;
+  max-height: none !important;
+}
+
+/* ---------- Eingabezeile ---------- */
+html body .framechatinput,
+html body form[name="chatform"] {
+  background-color: #0f1523 !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+}
+html body form[name="chatform"] td,
+html body form[name="chatform"] span,
+html body form[name="chatform"] font {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+}
 
 /* ---------- Eingabefeld ---------- */
-input[type="text"], input[type="search"], input[type="password"], input:not([type]), textarea, select {
-  background: var(--surface-2) !important;
+html body input[type="text"],
+html body input[type="search"],
+html body input[type="password"],
+html body input:not([type]),
+html body textarea,
+html body select {
+  background-color: var(--surface-2) !important;
   color: #fff !important;
+  -webkit-text-fill-color: #ffffff !important;
   border: 1px solid var(--border) !important;
   border-bottom: 2px solid var(--border) !important;
-  border-radius: 10px !important;
-  padding: 7px 14px !important;
+  border-radius: 14px !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  font-size: 1.1rem !important;
+  padding: 0 18px !important;
   outline: none !important;
-  transition: border-color .2s var(--ease), box-shadow .25s var(--ease), background .2s var(--ease), transform .2s var(--ease);
+  transition: border-color .2s var(--ease), box-shadow .25s var(--ease),
+              background-color .2s var(--ease), transform .2s var(--ease);
 }
-input[type="text"]:hover, input:not([type]):hover, textarea:hover, select:hover {
-  background: var(--surface-3) !important;
+html body textarea { height: auto !important; padding: 8px 14px !important; }
+html body input[type="text"]:hover,
+html body input:not([type]):hover,
+html body textarea:hover,
+html body select:hover {
+  background-color: var(--surface-3) !important;
   border-color: #3a4a70 !important;
 }
-input[type="text"]:focus, input[type="search"]:focus, input:not([type]):focus, textarea:focus, select:focus {
-  background: #202b44 !important;
+html body input[type="text"]:focus,
+html body input[type="search"]:focus,
+html body input:not([type]):focus,
+html body textarea:focus,
+html body select:focus {
+  background-color: #202b44 !important;
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 4px rgba(96,205,255,.18), 0 8px 24px rgba(96,205,255,.12);
+  box-shadow: 0 0 0 4px rgba(96, 205, 255, .18), 0 8px 24px rgba(96, 205, 255, .12);
   transform: translateY(-1px);
 }
-input::placeholder { color: #6f7c92 !important; }
+html body input::placeholder { color: #6f7c92 !important; }
 
 /* ---------- Buttons ---------- */
-input[type="submit"], input[type="button"], button {
-  background: var(--surface-2) !important;
+html body input[type="submit"],
+html body input[type="button"],
+html body button {
+  background-color: var(--surface-2) !important;
+  background-image: none !important;
   color: #fff !important;
+  -webkit-text-fill-color: #ffffff !important;
   border: 1px solid var(--border) !important;
-  border-radius: 10px !important;
-  padding: 6px 16px !important;
+  border-radius: 12px !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  line-height: 1 !important;
+  font-size: 1rem !important;
   font-weight: 500 !important;
+  overflow: visible !important;
   cursor: pointer;
-  transition: background .18s var(--ease), border-color .18s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease);
+  transition: background-color .18s var(--ease), border-color .18s var(--ease),
+              transform .15s var(--ease), box-shadow .2s var(--ease);
 }
-input[type="submit"]:hover, input[type="button"]:hover, button:hover {
-  background: #2b3858 !important;
+html body input[type="submit"]:hover,
+html body input[type="button"]:hover,
+html body button:hover {
+  background-color: #2b3858 !important;
   border-color: var(--accent) !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,.4), 0 0 0 1px rgba(96,205,255,.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .4), 0 0 0 1px rgba(96, 205, 255, .3);
 }
-input[type="submit"]:active, input[type="button"]:active, button:active {
+html body input[type="submit"]:active,
+html body input[type="button"]:active,
+html body button:active {
   transform: scale(.95);
-  background: #151d30 !important;
+  background-color: #151d30 !important;
   box-shadow: none;
+}
+
+/* ---------- Sidebar (schmaler Frame): kompaktere Schrift ---------- */
+@media (max-width: 450px) {
+  html { font-size: 14px !important; }
+  html body, html body td, html body th, html body p, html body li {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
 }
 
 /* ---------- Scrollbars ---------- */
@@ -153,145 +241,22 @@ input[type="submit"]:active, input[type="button"]:active, button:active {
 ::-webkit-scrollbar-thumb:hover { background: #4f6192; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
 
 /* ==========================================================================
-   OPTIONAL: EIGENER BANNER (Kommentare entfernen und Link eintragen)
+   OPTIONAL: EIGENER BANNER
+   Kommentarzeichen entfernen und den Bildlink eintragen.
    ========================================================================== */
 /*
-body::before {
+html body::before {
   content: "";
   display: block;
   height: 140px;
   margin-bottom: 12px;
   border-radius: 0 0 var(--radius) var(--radius);
   background: url("https://i.imgur.com/DEINBILD.png") center / cover no-repeat;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
 }
 */
-/* ==========================================================================
-   NACHBESSERUNG: ALLES DUNKEL + GROSSE EINGABEZEILE + LESBARE BUTTONS
-   ========================================================================== */
-:root { color-scheme: dark; }
-
-/* Alle Flächen transparent, nur html/body sind dunkel */
-html, body { background: #07090f !important; background-image: none !important; }
-
-*:not(img):not(input):not(button):not(select):not(textarea):not([background]) {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-
-/* Gesamter Text hell, Links blau, Namen weiß */
-*, *::before, *::after { color: #e8eef9 !important; }
-a, a * { color: #60cdff !important; }
-b, strong { color: #ffffff !important; }
-
-/* Karten/Boxen, die ursprünglich eine Farbe hatten */
-[bgcolor], [style*="background"] {
-  background-color: #121826 !important;
-  border-radius: 12px !important;
-}
-
-/* Chat-Bereich etwas abgesetzt */
-.framechat, .chattext, [class*="chattext"] { background: transparent !important; }
-
-/* ---------- Eingabezeile: größer ---------- */
-.framechatinput,
-form[name="chatform"] {
-  min-height: 60px !important;
-  background: #0f1523 !important;
-  padding: 8px 12px !important;
-  box-sizing: border-box !important;
-}
-
-form[name="chatform"] input[type="text"],
-form[name="chatform"] input:not([type]),
-.framechatinput input[type="text"],
-.framechatinput input:not([type]),
-input[type="text"], input:not([type]) {
-  height: 44px !important;
-  min-height: 44px !important;
-  box-sizing: border-box !important;
-  font-size: 1.15rem !important;
-  padding: 0 18px !important;
-  border-radius: 14px !important;
-  background-color: #1a2236 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-/* ==========================================================================
-   NACHBESSERUNG 2 – lesbar, Sidebar dunkel, größerer Chat
-   ========================================================================== */
-:root { color-scheme: dark; }
-html, html body { background: #07090f !important; background-image: none !important; }
-
-/* Grundflächen transparent (Priorität 0, damit alles Spätere gewinnt).
-   Karten-Kacheln (.jpg) und Elemente mit url(...) bleiben unberührt. */
-:where(:is(table, tr, td, th, div, p, span, font, center, ul, li, form)
-  :not([background$=".jpg" i]):not([background$=".jpeg" i]):not([style*="url("])) {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-
-/* Bisher helle Boxen werden dunkle Karten */
-html body [bgcolor],
-html body [style*="background-color"],
-html body [style*="background:"]:not([style*="url("]) {
-  background-color: #121826 !important;
-  border-radius: 10px !important;
-}
-html body [style*="gradient"] { background-image: none !important; }
-
-/* Trennlinien dezent */
-html body td, html body tr, html body th, html body table { border-color: #2a3550 !important; }
-html body hr { border-color: #2a3550 !important; background: #2a3550 !important; }
-
-/* Text hell und lesbar */
-html body, html body * { color: #e8eef9 !important; }
-html body a, html body a * { color: #60cdff !important; }
-html body b, html body strong { color: #ffffff !important; }
-
-/* Symbole/Icons besser sichtbar */
-img { filter: drop-shadow(0 0 1.5px rgba(255,255,255,.5)) brightness(1.15); }
-
-/* ---------- Sidebar (schmaler Frame): kleinere Schrift ---------- */
-@media (max-width: 450px) {
-  html { font-size: 14px !important; }
-  html body, html body td, html body th, html body p, html body li {
-    font-size: 1rem !important;
-    line-height: 1.4 !important;
-  }
-}
-
-/* ---------- Chat: höher, einheitliche Schrift ---------- */
-html body .framechat,
-html body #chat,
-html body [id*="chat"]:not([id*="input"]):not(form):not(input) {
-  height: 48vh !important;
-  min-height: 48vh !important;
-  max-height: none !important;
-}
-html body [class*="chat"], html body [class*="chat"] * {
-  font-size: 1rem !important;
-  line-height: 1.5 !important;
-}
-html body .chattime { font-size: .8rem !important; color: #7f8b9c !important; }
-html body .chattextclan, html body .chattextclan * { color: #ff9a9a !important; }
-
-/* ---------- Eingabezeile ---------- */
-html body form[name="chatform"] input[type="text"],
-html body form[name="chatform"] input:not([type]) {
-  height: 44px !important;
-  font-size: 1.15rem !important;
-  border-radius: 14px !important;
-  background-color:
-
-/* Label "Kiracore:" vor dem Feld */
-form[name="chatform"] td, form[name="chatform"] span, form[name="chatform"] font {
-  background: transparent !important;
-  color: #ffffff !important;
-  font-size: 1.05rem !important;
-  font-weight: 500 !important;
-}
