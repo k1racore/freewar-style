@@ -1,156 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
 /* ==========================================================================
-   FREEWAR – WINDOWS 11 DARK (modern, mit Animationen)
+   FREEWAR – MODERN DARK (kein Light Mode, rund, animiert, Roboto)
    ========================================================================== */
 :root {
-  --bg: #0b0f17;
-  --surface: #151b27;
-  --surface-2: #1d2535;
-  --border: #2a3448;
-  --text: #e6eef8;
-  --muted: #aab6c8;
+  color-scheme: dark;
+  --bg: #07090f;
+  --surface: #121826;
+  --surface-2: #1a2236;
+  --surface-3: #232d45;
+  --border: #2a3550;
+  --text: #e8eef9;
+  --muted: #a9b6cc;
   --accent: #60cdff;
   --clan: #ff9a9a;
+  --radius: 12px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
+html { font-size: 17px !important; }
 
-body {
+/* ---------- Basis: alles dunkel, nichts Helles ---------- */
+html, body {
   background: var(--bg) !important;
+  background-image: none !important;
+}
+body, table, tr, td, th, div, p, span, font, li, ul, b, i, strong, small, center, label {
   color: var(--text) !important;
-  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif !important;
+  font-family: "Roboto", "Segoe UI", system-ui, sans-serif !important;
 }
-
-a { color: var(--accent) !important; transition: color .15s var(--ease), opacity .15s; }
-a:hover { color: #9be3ff !important; }
-
-/* ---------- Chat-Bereich ---------- */
-.framechat,
-*:has(> p.chattext),
-*:has(> p[class*="chattext"]) {
-  background: var(--bg) !important;
-}
-
-.chattext,
-p[class*="chattext"] {
-  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif !important;
-  font-size: 14px !important;
+body, td, th, p, li, input, button, textarea, select {
+  font-size: 1rem !important;
   line-height: 1.5 !important;
-  margin: 2px 0 !important;
-  padding: 2px 8px !important;
-  border-radius: 6px !important;
-  color: var(--text) !important;
+}
+
+/* Alle bisher hellen Flächen werden dunkle Karten */
+[bgcolor],
+[style*="background-color"],
+[style*="background:"],
+[style*="background :"],
+td[class], div[class] {
+  background-color: var(--surface) !important;
+}
+[style*="gradient"] { background-image: none !important; }
+
+table, div[class], td[bgcolor], div[style*="background"] {
+  border-radius: var(--radius) !important;
+}
+table { border-collapse: separate; }
+
+/* Ortskasten, Info-Boxen usw. */
+td[bgcolor], div[style*="background"], table[bgcolor] {
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+
+/* ---------- Seite blendet sanft ein ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body { animation: fadeUp .5s var(--ease) both; }
+
+/* ---------- Links ---------- */
+a, a * {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  transition: color .15s var(--ease), text-shadow .2s var(--ease);
+}
+a:hover, a:hover * { color: #a6e6ff !important; text-shadow: 0 0 12px rgba(96,205,255,.55); }
+
+/* ---------- Bilder / Karte ---------- */
+img { border-radius: 8px; }
+a img, td img {
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease);
+}
+a img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,.5);
+  filter: brightness(1.12);
+  position: relative; z-index: 2;
+}
+
+/* ---------- Chat ---------- */
+@keyframes chatIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.chattext, p[class*="chattext"] {
+  font-size: 1rem !important;
+  line-height: 1.55 !important;
+  margin: 3px 0 !important;
+  padding: 3px 10px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
   opacity: 1 !important;
+  animation: chatIn .3s var(--ease) both;
   transition: background .15s var(--ease);
 }
-.chattext:hover,
-p[class*="chattext"]:hover { background: rgba(255,255,255,.05) !important; }
-
+.chattext:hover { background: rgba(255,255,255,.06) !important; }
 .chattext i, .chattext span, .chattext font { color: var(--muted) !important; opacity: 1 !important; }
-.chattext b, .chattext strong { color: #fff !important; font-weight: 600 !important; }
-.chattext .chattime { color: #7f8b9c !important; font-size: 12px !important; margin-right: 4px; }
-.chattext a { color: var(--accent) !important; text-decoration: none !important; }
-.chattext a:hover { text-decoration: underline !important; }
-
+.chattext b, .chattext strong { color: #fff !important; font-weight: 700 !important; }
+.chattext .chattime { color: #7f8b9c !important; font-size: .8rem !important; margin-right: 4px; }
+.chattext a { color: var(--accent) !important; }
 .chattextclan, .chattextclan * { color: var(--clan) !important; }
 
-/* ---------- Eingabezeile ---------- */
-.framechatinput,
-.framechatinput td,
-form[name="chatform"],
-form[name="chatform"] td,
-form[name="chatform"] span,
-form[name="chatform"] font {
-  background: var(--surface) !important;
-  color: #fff !important;
-}
-
-/* ---------- Eingabefeld mit Animation ---------- */
-input[type="text"],
-input[type="search"],
-input:not([type]) {
+/* ---------- Eingabefeld ---------- */
+input[type="text"], input[type="search"], input[type="password"], input:not([type]), textarea, select {
   background: var(--surface-2) !important;
   color: #fff !important;
   border: 1px solid var(--border) !important;
   border-bottom: 2px solid var(--border) !important;
-  border-radius: 8px !important;
-  padding: 5px 12px !important;
+  border-radius: 10px !important;
+  padding: 7px 14px !important;
   outline: none !important;
-  box-shadow: 0 0 0 0 rgba(96,205,255,0);
-  transition: border-color .2s var(--ease),
-              box-shadow .25s var(--ease),
-              background .2s var(--ease),
-              transform .2s var(--ease);
+  transition: border-color .2s var(--ease), box-shadow .25s var(--ease), background .2s var(--ease), transform .2s var(--ease);
 }
-input[type="text"]:hover,
-input[type="search"]:hover,
-input:not([type]):hover {
-  background: #232d41 !important;
-  border-color: #3a4763 !important;
+input[type="text"]:hover, input:not([type]):hover, textarea:hover, select:hover {
+  background: var(--surface-3) !important;
+  border-color: #3a4a70 !important;
 }
-input[type="text"]:focus,
-input[type="search"]:focus,
-input:not([type]):focus {
-  background: #202a3d !important;
+input[type="text"]:focus, input[type="search"]:focus, input:not([type]):focus, textarea:focus, select:focus {
+  background: #202b44 !important;
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px rgba(96,205,255,.22), 0 4px 16px rgba(96,205,255,.12);
+  box-shadow: 0 0 0 4px rgba(96,205,255,.18), 0 8px 24px rgba(96,205,255,.12);
   transform: translateY(-1px);
 }
-input::placeholder { color: #6f7c92 !important; transition: opacity .2s; }
-input:focus::placeholder { opacity: .4; }
+input::placeholder { color: #6f7c92 !important; }
 
-/* ---------- Buttons mit Animation ---------- */
-input[type="submit"],
-input[type="button"],
-button {
+/* ---------- Buttons ---------- */
+input[type="submit"], input[type="button"], button {
   background: var(--surface-2) !important;
   color: #fff !important;
   border: 1px solid var(--border) !important;
-  border-radius: 8px !important;
-  padding: 4px 14px !important;
-  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif !important;
-  font-weight: 600 !important;
+  border-radius: 10px !important;
+  padding: 6px 16px !important;
+  font-weight: 500 !important;
   cursor: pointer;
-  transition: background .18s var(--ease),
-              border-color .18s var(--ease),
-              transform .15s var(--ease),
-              box-shadow .2s var(--ease);
+  transition: background .18s var(--ease), border-color .18s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease);
 }
-input[type="submit"]:hover,
-input[type="button"]:hover,
-button:hover {
-  background: #2a3550 !important;
+input[type="submit"]:hover, input[type="button"]:hover, button:hover {
+  background: #2b3858 !important;
   border-color: var(--accent) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0,0,0,.35), 0 0 0 1px rgba(96,205,255,.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.4), 0 0 0 1px rgba(96,205,255,.3);
 }
-input[type="submit"]:active,
-input[type="button"]:active,
-button:active {
-  transform: translateY(0) scale(.96);
-  background: #1a2336 !important;
+input[type="submit"]:active, input[type="button"]:active, button:active {
+  transform: scale(.95);
+  background: #151d30 !important;
   box-shadow: none;
-}
-input[type="submit"]:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 2px;
-}
-
-/* ---------- Hinweis-Box (Automatische Mitteilung) ---------- */
-.framechat table,
-.framechat td[bgcolor],
-.framechat div[style*="background"] {
-  background: #1b2436 !important;
-  color: #eef3fb !important;
-  border-radius: 8px !important;
 }
 
 /* ---------- Scrollbars ---------- */
-* { scrollbar-width: thin; scrollbar-color: #3a4763 transparent; }
+* { scrollbar-width: thin; scrollbar-color: #3a4a70 transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #3a4763; border-radius: 8px; border: 2px solid var(--bg); }
-::-webkit-scrollbar-thumb:hover { background: #4d5d82; }
+::-webkit-scrollbar-thumb { background: #3a4a70; border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #4f6192; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ==========================================================================
+   OPTIONAL: EIGENER BANNER (Kommentare entfernen und Link eintragen)
+   ========================================================================== */
+/*
+body::before {
+  content: "";
+  display: block;
+  height: 140px;
+  margin-bottom: 12px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: url("https://i.imgur.com/DEINBILD.png") center / cover no-repeat;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
 }
+*/
